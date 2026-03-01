@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David's Bistro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --dark: #1a1410;
+      --dark-2: #2a2018;
+      --dark-3: #3a3028;
+      --cream: #f5f0e8;
+      --text-light: #d4c9b0;
+      --text-muted: #8a7a60;
+      --accent: #8b2019;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--dark);
+      color: var(--cream);
+      min-height: 100vh;
+      background-image: radial-gradient(ellipse at top, #2a1f14 0%, var(--dark) 60%);
+    }
+
+    /* HEADER */
+    header {
+      background: var(--dark-2);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 12px 24px;
+      gap: 16px;
+    }
+    #restaurant-logo {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 0 15px rgba(201,168,76,0.3);
+    }
+    .logo-text { display: flex; flex-direction: column; }
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+    .logo-tagline {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* HOME TILES */
+    .home-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px 0;
+    }
+    .tile {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 20px rgba(201,168,76,0.15);
+      border-color: rgba(201,168,76,0.5);
+    }
+    .tile a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-decoration: none;
+      color: var(--cream);
+      gap: 14px;
+    }
+    .tile .tile-icon { font-size: 3rem; line-height: 1; }
+    .tile span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .special-tile {
+      background: linear-gradient(135deg, var(--dark-2), #2a1810);
+      border-color: rgba(201,168,76,0.4);
+      position: relative;
+    }
+    .special-tile::before {
+      content: '✦ SURPRISE ✦';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* CATEGORY HEADER */
+    .category-header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+    .category-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* MENU ITEMS */
+    .menu-items { display: grid; gap: 16px; }
+    .menu-item {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 10px;
+      padding: 22px 26px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .menu-item:hover {
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .menu-item-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .menu-item-price { font-size: 0.95rem; color: var(--gold); font-weight: 700; }
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* MAP */
+    .map-container { text-align: center; }
+    .map-container h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 30px;
+    }
+    .map-placeholder {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 50px;
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .map-placeholder p { font-size: 1.05rem; color: var(--text-light); line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .home-tiles { grid-template-columns: 1fr; }
+      .tile a { flex-direction: row; justify-content: flex-start; padding: 20px 24px; }
+      .tile .tile-icon { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a id="restaurant-logo" href="#">
+        <div class="logo-icon">🍽</div>
+        <div class="logo-text">
+          <span class="logo-name">David's Bistro</span>
+          <span class="logo-tagline">Fine Dining &amp; Cuisine</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div id="main-content">
+      <p style="text-align:center; color: var(--text-muted); padding: 60px;">Loading...</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 David's Bistro · All Rights Reserved</p>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // =============================================
+    // DATA — semua data ditanam di sini agar bisa
+    // dibuka langsung tanpa web server (no CORS issue)
+    // =============================================
+
+    // TODO: STEP 0 — Deklarasi variabel allCategories untuk cache
+    var allCategories = null;
+
+    var CATEGORIES_DATA = [
+      { short_name: 'L',  name: 'Lunch' },
+      { short_name: 'D',  name: 'Dinner' },
+      { short_name: 'VS', name: 'Vegetarian Specials' },
+      { short_name: 'S',  name: 'Sushi' },
+      { short_name: 'PZ', name: 'Pizza' },
+      { short_name: 'ST', name: 'Steak' }
+    ];
+
+    var MENU_ITEMS_DATA = [
+      { name: 'Grilled Salmon',      description: 'Fresh Atlantic salmon fillet grilled to perfection, served with lemon butter sauce and seasonal vegetables.', price_small: null,  price_large: 24.99, category: { short_name: 'D',  name: 'Dinner' } },
+      { name: 'Beef Tenderloin',     description: '8oz prime cut beef tenderloin with red wine reduction, truffle mashed potatoes and asparagus.',               price_small: null,  price_large: 34.99, category: { short_name: 'D',  name: 'Dinner' } },
+      { name: 'Lobster Bisque',      description: 'Rich and creamy lobster bisque with a hint of sherry and fresh chives.',                                      price_small: 8.99,  price_large: 14.99, category: { short_name: 'D',  name: 'Dinner' } },
+      { name: 'Club Sandwich',       description: 'Triple-decker sandwich with turkey, bacon, lettuce, tomato and mayo on toasted white bread.',                 price_small: null,  price_large: 12.99, category: { short_name: 'L',  name: 'Lunch' } },
+      { name: 'Caesar Salad',        description: 'Crisp romaine lettuce, housemade caesar dressing, parmesan shavings and house croutons.',                    price_small: 8.99,  price_large: 13.99, category: { short_name: 'L',  name: 'Lunch' } },
+      { name: 'Margherita Flatbread',description: 'Crispy flatbread topped with san marzano tomato, fresh mozzarella and basil.',                               price_small: null,  price_large: 11.99, category: { short_name: 'L',  name: 'Lunch' } },
+      { name: 'Veggie Buddha Bowl',  description: 'Quinoa, roasted chickpeas, avocado, beet, cucumber, carrots and tahini dressing.',                           price_small: null,  price_large: 14.99, category: { short_name: 'VS', name: 'Vegetarian Specials' } },
+      { name: 'Mushroom Risotto',    description: 'Creamy arborio risotto with wild mushrooms, truffle oil and parmesan cheese.',                               price_small: null,  price_large: 16.99, category: { short_name: 'VS', name: 'Vegetarian Specials' } },
+      { name: 'Dragon Roll',         description: 'Shrimp tempura inside, avocado and eel on top, drizzled with eel sauce.',                                    price_small: null,  price_large: 16.99, category: { short_name: 'S',  name: 'Sushi' } },
+      { name: 'Tuna Sashimi',        description: '6 pieces of premium bluefin tuna sashimi, served with wasabi and pickled ginger.',                           price_small: null,  price_large: 18.99, category: { short_name: 'S',  name: 'Sushi' } },
+      { name: 'Rainbow Roll',        description: 'California roll topped with assorted sashimi and avocado.',                                                  price_small: null,  price_large: 17.99, category: { short_name: 'S',  name: 'Sushi' } },
+      { name: 'Margherita Pizza',    description: 'Classic Neapolitan pizza with San Marzano tomato, fresh mozzarella di bufala, and basil.',                   price_small: 12.99, price_large: 18.99, category: { short_name: 'PZ', name: 'Pizza' } },
+      { name: 'Pepperoni Pizza',     description: 'Generous layers of spicy pepperoni on our house tomato sauce with shredded mozzarella.',                     price_small: 13.99, price_large: 19.99, category: { short_name: 'PZ', name: 'Pizza' } },
+      { name: 'NY Strip Steak',      description: '14oz New York strip steak cooked to your liking, served with fries and house salad.',                        price_small: null,  price_large: 36.99, category: { short_name: 'ST', name: 'Steak' } },
+      { name: 'Ribeye Special',      description: '12oz bone-in ribeye with herb butter, roasted garlic and choice of two sides.',                              price_small: null,  price_large: 42.99, category: { short_name: 'ST', name: 'Steak' } }
+    ];
+
+    // Home snippet template (menggantikan home-snippet.html)
+    var HOME_SNIPPET_TEMPLATE =
+      '<div class="home-tiles">' +
+        '<div class="tile">' +
+          '<a href="#" onclick="$dc.loadMenuItems(\'L\');">' +
+            '<div class="tile-icon">📋</div>' +
+            '<span>Menu</span>' +
+          '</a>' +
+        '</div>' +
+        '<div class="tile special-tile">' +
+          '<a href="#" onclick="$dc.loadMenuItems({{randomCategoryShortName}});">' +
+            '<div class="tile-icon">⭐</div>' +
+            '<span>Specials</span>' +
+          '</a>' +
+        '</div>' +
+        '<div class="tile">' +
+          '<a href="#" onclick="$dc.showMap();">' +
+            '<div class="tile-icon">🗺</div>' +
+            '<span>Map</span>' +
+          '</a>' +
+        '</div>' +
+      '</div>';
+
+    // =============================================
+    // DATA CONTROLLER
+    // =============================================
+    var DataController = (function () {
+      return {
+
+        // TODO: STEP 1 — Ambil semua kategori (dari data yang sudah ada di memori)
+        getCategories: function () {
+          if (allCategories) {
+            return allCategories;
+          }
+          allCategories = CATEGORIES_DATA;
+          return allCategories;
+        },
+
+        // TODO: STEP 2 — Ambil short_name kategori secara acak
+        getRandomCategoryShortName: function () {
+          var cats = this.getCategories();
+          var randomIndex = Math.floor(Math.random() * cats.length);
+          return cats[randomIndex].short_name;
+        },
+
+        getMenuItemsByCategory: function (categoryShortName) {
+          return MENU_ITEMS_DATA.filter(function (item) {
+            return item.category.short_name === categoryShortName;
+          });
+        }
+      };
+    })();
+
+    // =============================================
+    // UI CONTROLLER
+    // =============================================
+    var UIController = (function () {
+      return {
+        showHome: function (snippet) {
+          document.querySelector('#main-content').innerHTML = snippet;
+        },
+
+        showMenuItems: function (items, categoryName) {
+          var html = '<div class="category-header"><h2>' + categoryName + '</h2></div>';
+          html += '<div class="menu-items">';
+          if (items.length === 0) {
+            html += '<p style="text-align:center;color:var(--text-muted);padding:40px">No items found.</p>';
+          } else {
+            items.forEach(function (item) {
+              html += '<div class="menu-item">';
+              html += '<div class="menu-item-name">' + item.name + '</div>';
+              html += '<div class="menu-item-desc">' + item.description + '</div>';
+              html += '<div class="menu-item-price">';
+              if (item.price_small) {
+                html += '<span class="price-label">Small:</span> $' + item.price_small.toFixed(2) + ' &nbsp;&nbsp; ';
+              }
+              html += '<span class="price-label">Large:</span> $' + item.price_large.toFixed(2);
+              html += '</div></div>';
+            });
+          }
+          html += '</div>';
+          document.querySelector('#main-content').innerHTML = html;
+        },
+
+        showMap: function () {
+          document.querySelector('#main-content').innerHTML =
+            '<div class="map-container">' +
+              '<h2>Find Us</h2>' +
+              '<div class="map-placeholder">' +
+                '<p>📍 123 Gourmet Street, Food City, FC 10001</p>' +
+                '<p>📞 (555) 123-4567</p>' +
+                '<p>🕐 Mon–Sun: 11:00 AM – 10:00 PM</p>' +
+              '</div>' +
+            '</div>';
+        }
+      };
+    })();
+
+    // =============================================
+    // APP CONTROLLER
+    // =============================================
+    var AppController = (function (dc, ui) {
+
+      // TODO: STEP 3 — Muat home snippet
+      var loadHome = function () {
+        var snippet = HOME_SNIPPET_TEMPLATE;
+
+        // TODO: STEP 4 — Ganti {{randomCategoryShortName}} dengan short_name acak
+        var randomShortName = dc.getRandomCategoryShortName();
+        var finalSnippet = snippet.replace('{{randomCategoryShortName}}', "'" + randomShortName + "'");
+        ui.showHome(finalSnippet);
+      };
+
+      return {
+        init: function () {
+          loadHome();
+          document.querySelector('#restaurant-logo').addEventListener('click', function (e) {
+            e.preventDefault();
+            loadHome();
+          });
+        },
+
+        loadMenuItems: function (categoryShortName) {
+          var cats = dc.getCategories();
+          var cat = cats.find(function (c) { return c.short_name === categoryShortName; });
+          var catName = cat ? cat.name : categoryShortName;
+          var items = dc.getMenuItemsByCategory(categoryShortName);
+          ui.showMenuItems(items, catName);
+        },
+
+        showMap: function () {
+          ui.showMap();
+        }
+      };
+
+    })(DataController, UIController);
+
+    // Expose globally agar onclick di snippet bisa memanggil $dc
+    window.$dc = AppController;
+
+    // Boot aplikasi
+    document.addEventListener('DOMContentLoaded', function () {
+      AppController.init();
+    });
+
+  })();
+  </script>
+</body>
+</html>

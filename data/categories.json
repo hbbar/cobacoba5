@@ -1,0 +1,8 @@
+[
+  { "short_name": "L", "name": "Lunch" },
+  { "short_name": "D", "name": "Dinner" },
+  { "short_name": "VS", "name": "Vegetarian Specials" },
+  { "short_name": "S", "name": "Sushi" },
+  { "short_name": "PZ", "name": "Pizza" },
+  { "short_name": "ST", "name": "Steak" }
+]

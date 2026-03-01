@@ -1,0 +1,296 @@
+/* =============================================
+   David's Bistro - Restaurant Web App
+   Module 5 Assignment - CSS Stylesheet
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --dark: #1a1410;
+  --dark-2: #2a2018;
+  --dark-3: #3a3028;
+  --cream: #f5f0e8;
+  --text-light: #d4c9b0;
+  --text-muted: #8a7a60;
+  --accent: #8b2019;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--dark);
+  color: var(--cream);
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(ellipse at top, #2a1f14 0%, var(--dark) 60%);
+}
+
+/* ---- HEADER ---- */
+header {
+  background: var(--dark-2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  gap: 16px;
+}
+
+#restaurant-logo {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px rgba(201,168,76,0.3);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+}
+
+.logo-tagline {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---- MAIN CONTENT ---- */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+/* ---- HOME TILES ---- */
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.tile {
+  background: var(--dark-2);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 20px rgba(201,168,76,0.15);
+  border-color: rgba(201,168,76,0.5);
+}
+
+.tile a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-decoration: none;
+  color: var(--cream);
+  gap: 14px;
+}
+
+.tile .tile-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.tile span {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.special-tile {
+  background: linear-gradient(135deg, var(--dark-2), #2a1810);
+  border-color: rgba(201,168,76,0.4);
+  position: relative;
+}
+
+.special-tile::before {
+  content: '✦ SURPRISE ✦';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+/* ---- CATEGORY HEADER ---- */
+.category-header {
+  text-align: center;
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+}
+
+.category-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ---- MENU ITEMS ---- */
+.menu-items {
+  display: grid;
+  gap: 16px;
+}
+
+.menu-item {
+  background: var(--dark-2);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 10px;
+  padding: 22px 26px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.menu-item:hover {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.menu-item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.menu-item-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.menu-item-price {
+  font-size: 0.95rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.no-items {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px;
+}
+
+/* ---- MAP ---- */
+.map-container {
+  text-align: center;
+}
+
+.map-container h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+.map-placeholder {
+  background: var(--dark-2);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 12px;
+  padding: 50px;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.map-placeholder p {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ---- ERROR ---- */
+.error-msg {
+  text-align: center;
+  padding: 60px;
+  color: #e57373;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+  .home-tiles {
+    grid-template-columns: 1fr;
+  }
+  .tile a {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 20px 24px;
+  }
+  .tile .tile-icon {
+    font-size: 2rem;
+  }
+}

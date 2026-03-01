@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Grilled Salmon",
+    "short_name": "grilled-salmon",
+    "description": "Fresh Atlantic salmon fillet grilled to perfection, served with lemon butter sauce and seasonal vegetables.",
+    "price_small": null,
+    "price_large": 24.99,
+    "category": { "short_name": "D", "name": "Dinner" }
+  },
+  {
+    "name": "Beef Tenderloin",
+    "short_name": "beef-tenderloin",
+    "description": "8oz prime cut beef tenderloin with red wine reduction, truffle mashed potatoes and asparagus.",
+    "price_small": null,
+    "price_large": 34.99,
+    "category": { "short_name": "D", "name": "Dinner" }
+  },
+  {
+    "name": "Lobster Bisque",
+    "short_name": "lobster-bisque",
+    "description": "Rich and creamy lobster bisque with a hint of sherry and fresh chives.",
+    "price_small": 8.99,
+    "price_large": 14.99,
+    "category": { "short_name": "D", "name": "Dinner" }
+  },
+  {
+    "name": "Club Sandwich",
+    "short_name": "club-sandwich",
+    "description": "Triple-decker sandwich with turkey, bacon, lettuce, tomato and mayo on toasted white bread.",
+    "price_small": null,
+    "price_large": 12.99,
+    "category": { "short_name": "L", "name": "Lunch" }
+  },
+  {
+    "name": "Caesar Salad",
+    "short_name": "caesar-salad",
+    "description": "Crisp romaine lettuce, housemade caesar dressing, parmesan shavings and house croutons.",
+    "price_small": 8.99,
+    "price_large": 13.99,
+    "category": { "short_name": "L", "name": "Lunch" }
+  },
+  {
+    "name": "Margherita Flatbread",
+    "short_name": "margherita-flatbread",
+    "description": "Crispy flatbread topped with san marzano tomato, fresh mozzarella and basil.",
+    "price_small": null,
+    "price_large": 11.99,
+    "category": { "short_name": "L", "name": "Lunch" }
+  },
+  {
+    "name": "Veggie Buddha Bowl",
+    "short_name": "veggie-buddha-bowl",
+    "description": "Quinoa, roasted chickpeas, avocado, beet, cucumber, carrots and tahini dressing.",
+    "price_small": null,
+    "price_large": 14.99,
+    "category": { "short_name": "VS", "name": "Vegetarian Specials" }
+  },
+  {
+    "name": "Mushroom Risotto",
+    "short_name": "mushroom-risotto",
+    "description": "Creamy arborio risotto with wild mushrooms, truffle oil and parmesan cheese.",
+    "price_small": null,
+    "price_large": 16.99,
+    "category": { "short_name": "VS", "name": "Vegetarian Specials" }
+  },
+  {
+    "name": "Dragon Roll",
+    "short_name": "dragon-roll",
+    "description": "Shrimp tempura inside, avocado and eel on top, drizzled with eel sauce.",
+    "price_small": null,
+    "price_large": 16.99,
+    "category": { "short_name": "S", "name": "Sushi" }
+  },
+  {
+    "name": "Tuna Sashimi",
+    "short_name": "tuna-sashimi",
+    "description": "6 pieces of premium bluefin tuna sashimi, served with wasabi and pickled ginger.",
+    "price_small": null,
+    "price_large": 18.99,
+    "category": { "short_name": "S", "name": "Sushi" }
+  },
+  {
+    "name": "Rainbow Roll",
+    "short_name": "rainbow-roll",
+    "description": "California roll topped with assorted sashimi and avocado.",
+    "price_small": null,
+    "price_large": 17.99,
+    "category": { "short_name": "S", "name": "Sushi" }
+  },
+  {
+    "name": "Margherita Pizza",
+    "short_name": "margherita-pizza",
+    "description": "Classic Neapolitan pizza with San Marzano tomato, fresh mozzarella di bufala, and basil.",
+    "price_small": 12.99,
+    "price_large": 18.99,
+    "category": { "short_name": "PZ", "name": "Pizza" }
+  },
+  {
+    "name": "Pepperoni Pizza",
+    "short_name": "pepperoni-pizza",
+    "description": "Generous layers of spicy pepperoni on our house tomato sauce with shredded mozzarella.",
+    "price_small": 13.99,
+    "price_large": 19.99,
+    "category": { "short_name": "PZ", "name": "Pizza" }
+  },
+  {
+    "name": "NY Strip Steak",
+    "short_name": "ny-strip",
+    "description": "14oz New York strip steak cooked to your liking, served with fries and house salad.",
+    "price_small": null,
+    "price_large": 36.99,
+    "category": { "short_name": "ST", "name": "Steak" }
+  },
+  {
+    "name": "Ribeye Special",
+    "short_name": "ribeye",
+    "description": "12oz bone-in ribeye with herb butter, roasted garlic and choice of two sides.",
+    "price_small": null,
+    "price_large": 42.99,
+    "category": { "short_name": "ST", "name": "Steak" }
+  }
+]
